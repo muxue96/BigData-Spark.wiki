@@ -552,3 +552,85 @@ RDD的方法外部的操作都是在Driver端执行的，而方法内部的逻�
 ```
 
 [Spark07_RDD_Operator_Action.scala](Spark07_RDD_Operator_Action.scala)
+# RDD序列化
+
+1）闭包检查
+
+```bash
+从计算的角度, 算子以外的代码都是在 Driver 端执行, 算子里面的代码都是在 Executor
+端执行。那么在 scala 的函数式编程中，就会导致算子内经常会用到算子外的数据，这样就
+形成了闭包的效果，如果使用的算子外的数据无法序列化，就意味着无法传值给 Executor
+端执行，就会发生错误，所以需要在执行任务计算前，检测闭包内的对象是否可以进行序列
+化，这个操作我们称之为闭包检测。(Scala2.12 版本后闭包编译方式发生了改变)
+```
+
+2）序列化方法和属性
+
+```bash
+从计算的角度, 算子以外的代码都是在 Driver 端执行, 算子里面的代码都是在 Executor端执行
+```
+
+[RDD_transformation_serial.scala](RDD_transformation_serial.scala)
+
+3）Kryo 序列化框架
+
+```bash
+Java 的序列化能够序列化任何的类。但是比较重（字节多），序列化后，对象的提交也
+比较大。Spark 出于性能的考虑，Spark2.0 开始支持另外一种 Kryo 序列化机制。Kryo 速度
+是 Serializable 的 10 倍。当 RDD 在 Shuffle 数据的时候，简单数据类型、数组和字符串类型
+已经在 Spark 内部使用 Kryo 来序列化。
+注意：即使使用 Kryo 序列化，也要继承 Serializable 接口。
+```
+# RDD的依赖关系
+
+1）RDD 血缘关系
+
+```bash
+RDD 只支持粗粒度转换，即在大量记录上执行的单个操作。将创建 RDD 的一系列 Lineage
+（血统）记录下来，以便恢复丢失的分区。RDD 的 Lineage 会记录 RDD 的元数据信息和转
+换行为，当该 RDD 的部分分区数据丢失时，它可以根据这些信息来重新运算和恢复丢失的数据分区。
+RDD.toDebugString（打印RDD的血缘关系）
+```
+
+2）RDD 依赖关系
+
+```bash
+依赖关系其实就是两个相邻 RDD 之间的关系
+RDD.dependencies（打印RDD的依赖关系）
+```
+
+3）RDD 窄依赖
+
+```bash
+窄依赖表示每一个父(上游)RDD 的 Partition 最多被子（下游）RDD 的一个 Partition 使用，
+窄依赖我们形象的比喻为独生子女。简单来说，一对一 或 多对一。
+```
+
+4）宽依赖
+
+```bash
+宽依赖表示同一个父（上游）RDD 的 Partition 被多个子（下游）RDD 的 Partition 依赖，会
+引起 Shuffle，总结：宽依赖我们形象的比喻为多生。简单来说，一对多 或 多对多。
+```
+
+5）RDD 阶段划分
+
+```bash
+DAG（Directed Acyclic Graph）有向无环图是由点和线组成的拓扑图形，该图形具有方向，不会闭环。
+例如，DAG 记录了 RDD 的转换过程和任务的阶段。
+```
+
+![Untitled](Untitled.png)
+
+6）RDD 任务划分
+
+```bash
+RDD 任务切分中间分为：Application、Job、Stage 和 Task
+
+Application：初始化一个 SparkContext 即生成一个 Application；
+Job：一个 Action 算子就会生成一个 Job；
+Stage：Stage 等于宽依赖(ShuffleDependency)的个数加 1；
+Task：一个 Stage 阶段中，最后一个 RDD 的分区个数就是 Task 的个数。
+
+注意：Application->Job->Stage->Task 每一层都是 1 对 n 的关系。
+```

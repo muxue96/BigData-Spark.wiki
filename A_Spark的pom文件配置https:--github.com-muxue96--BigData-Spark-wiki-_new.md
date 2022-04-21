@@ -1,5 +1,3 @@
-# Spark的pom文件配置
-
 ```jsx
 <dependencies>
    	<dependency>

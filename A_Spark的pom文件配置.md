@@ -1,0 +1,31 @@
+# Spark的pom文件配置
+
+```jsx
+<dependencies>
+   	<dependency>
+   		<groupId>org.apache.spark</groupId>
+   		<artifactId>spark-core_2.11</artifactId>
+   		<version>2.0.0</version>
+   	</dependency>
+   	<dependency>
+   		<groupId>org.apache.spark</groupId>
+   		<artifactId>spark-sql_2.11</artifactId>
+   		<version>2.0.0</version>
+   	</dependency>
+   	<dependency>
+   		<groupId>org.apache.spark</groupId>
+   		<artifactId>spark-mllib_2.11</artifactId>
+   		<version>2.2.0</version>
+   	</dependency>
+   	<dependency>
+   		<groupId>com.databricks</groupId>
+   		<artifactId>spark-csv_2.11</artifactId>
+   		<version>1.4.0</version>
+   	</dependency>
+   	<dependency>
+   		<groupId>org.apache.spark</groupId>
+   		<artifactId>spark-streaming-kafka_2.11</artifactId>
+   		<version>1.6.3</version>
+   	</dependency>
+</dependencies>
+```

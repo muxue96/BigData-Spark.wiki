@@ -1,4 +1,4 @@
-1.# SparkCore-RDD概述
+# SparkCore-RDD概述
 
 ---
 
@@ -160,3 +160,395 @@ rdd.partitions.size
 案例：
 
 [RDD_partition.scala](RDD_partition.scala)
+# SparkCore-RDD算子
+
+---
+
+## RDD算子
+
+转换算子：功能的补充和封装，将旧的RDD包装成新的RDD
+
+行动算子：触发任务的调度和作业的执行
+
+## RDD转换算子
+
+RDD 根据数据处理方式的不同将算子整体上分为 Value 类型、双 Value 类型和Key-Value
+
+Value 类型
+
+map：将每个元素传递到函数func中并将结果返回为一个新的数据集
+
+案例：
+
+[RDD_transformation_map.scala](RDD_transformation_map.scala)
+
+练习：从服务器日志数据 apache.log 中获取用户请求 URL 资源路径
+
+数据：
+
+[agent.log](agent.log)
+
+源码 ：
+
+[RDD_transformation_map01.scala](RDD_transformation_map01.scala)
+
+mapPartitions：将待处理的数据以分区为单位发送到计算节点进行处理，这里的处理是指可以进行任意的处理，哪怕是过滤数据，在处理时同时可以获取当前分区索引
+
+案例：
+
+[RDD_transformation_mapPartitions.scala](RDD_transformation_mapPartitions.scala)
+
+练习：获取每个数据分区的最大值
+
+源码：
+
+[RDD_transformation_mapPartitions01.scala](RDD_transformation_mapPartitions01.scala)
+
+mapPartitionsWithIndex：将待处理的数据以分区为单位发送到计算节点进行处理，这里的处理是指可以进行任意的处理，哪怕是过滤数据，在处理时同时可以获取当前分区索引
+
+案例：
+
+[RDD_transformation_mapPartitionsWithIndex.scala](RDD_transformation_mapPartitionsWithIndex.scala)
+
+练习：获取第二个数据分区的数据
+
+源码：
+
+[RDD_transformation_mapPartitionsWithIndex01.scala](RDD_transformation_mapPartitionsWithIndex01.scala)
+
+flatMap：与map相似，但每个输入元素都可以映射到0或多个输出结果
+
+案例：
+
+[RDD_transformation_flatMap.scala](RDD_transformation_flatMap.scala)
+
+[RDD_transformation_flatMap01.scala](RDD_transformation_flatMap01.scala)
+
+练习：将 List(List(1,2),3,List(4,5))进行扁平化操作
+
+源码：
+
+[RDD_transformation_flatMap02.scala](RDD_transformation_flatMap02.scala)
+
+glom：将同一个分区的数据直接转换为相同类型的内存数组进行处理，分区不变
+
+案例：
+
+[RDD_transformation_glom.scala](RDD_transformation_glom.scala)
+
+练习：计算所有分区最大值求和（分区内取最大值，分区间最大值求和）
+
+源码：
+
+[RDD_transformation_glom01.scala](RDD_transformation_glom01.scala)
+
+groupBy：将数据根据指定的规则进行分组, 分区默认不变，但是数据会被打乱重新组合，我们将这样的操作称之为 shuffle。极限情况下，数据可能被分在同一个分区中（一个组的数据在一个分区中，但是并不是说一个分区中只有一个组）
+
+案例：
+
+[RDD_transformation_groupBy.scala](RDD_transformation_groupBy.scala)
+
+练习：将 List("Hello", "hive", "hbase", "Hadoop")根据单词首写字母进行分组
+
+源码：
+
+[RDD_transformation_groupBy01.scala](RDD_transformation_groupBy01.scala)
+
+练习：从服务器日志数据 apache.log 中获取每个时间段访问量
+
+源码：
+
+[RDD_transformation_groupBy02.scala](RDD_transformation_groupBy02.scala)
+
+filter：将数据根据指定的规则进行筛选过滤，符合规则的数据保留，不符合规则的数据丢弃。当数据进行筛选过滤后，分区不变，但是分区内的数据可能不均衡，生产环境下，可能会出现数据倾斜
+
+案例：
+
+[RDD_transformation_filter.scala](RDD_transformation_filter.scala)
+
+练习：从服务器日志数据 apache.log 中获取 2015 年 5 月 17 日的请求路径
+
+源码：
+
+[RDD_transformation_filter01.scala](RDD_transformation_filter01.scala)
+
+sample：根据指定的规则从数据集中抽取数据
+
+```scala
+val dataRDD = sparkContext.makeRDD(List(
+ 1,2,3,4
+),1)
+// 抽取数据不放回（伯努利算法）
+// 伯努利算法：又叫 0、1 分布。例如扔硬币，要么正面，要么反面。
+// 具体实现：根据种子和随机算法算出一个数和第二个参数设置几率比较，小于第二个参数要，大于不
+要
+// 第一个参数：抽取的数据是否放回，false：不放回
+// 第二个参数：抽取的几率，范围在[0,1]之间,0：全不取；1：全取；
+// 第三个参数：随机数种子
+val dataRDD1 = dataRDD.sample(false, 0.5)
+// 抽取数据放回（泊松算法）
+// 第一个参数：抽取的数据是否放回，true：放回；false：不放回
+// 第二个参数：重复数据的几率，范围大于等于 0.表示每一个元素被期望抽取到的次数
+// 第三个参数：随机数种子
+val dataRDD2 = dataRDD.sample(true, 2)
+```
+
+distinct：将数据集中重复的数据去重
+
+案例：
+
+[RDD_transformation_distinct.scala](RDD_transformation_distinct.scala)
+
+coalesce：根据数据量缩减分区，用于大数据集过滤后，提高小数据集的执行效率。当 spark 程序中，存在过多的小任务的时候，可以通过 coalesce 方法，收缩合并分区，减少分区的个数，减小任务调度成本
+
+案例1：
+
+[RDD_transformation_coalesce.scala](RDD_transformation_coalesce.scala)
+
+案例2：
+
+[RDD_transformation_coalesce01.scala](RDD_transformation_coalesce01.scala)
+
+repartition：该操作内部其实执行的是 coalesce 操作，参数 shuffle 的默认值为 true。无论是将分区数多的，RDD 转换为分区数少的 RDD，还是将分区数少的 RDD 转换为分区数多的 RDD，repartition操作都可以完成，因为无论如何都会经 shuffle 过程
+
+```scala
+val dataRDD = sparkContext.makeRDD(List(1,2,3,4,1,2),2)
+val dataRDD1 = dataRDD.repartition(4)
+```
+
+sortBy：该操作用于排序数据。在排序之前，可以将数据通过 f 函数进行处理，之后按照 f 函数处理的结果进行排序，默认为升序排列。排序后新产生的 RDD 的分区数与原 RDD 的分区数一致。中间存在 shuffle 的过程
+
+```scala
+//先按照长度降序排，长度相等时使用字母表的升序排
+val dataRDD  = List("hello","world","atguigu","aaa","bbb")
+val dataRDD1 = dataRDD.sortBy(x =>(x.length,x))(Ordering.Tuple2(Ordering.Int.reverse,Ordering.String))
+#注意:在使用sortBy时，如果用第二个括号也要加参数的时候，前面的数据不能是RDD类型
+			如果前面是RDD类型，那我们就用collect采集结果成array类型
+```
+
+案例1：
+
+[RDD_transformation_sortBy.scala](RDD_transformation_sortBy.scala)
+
+案例2：
+
+[RDD_transformation_sortBy01.scala](RDD_transformation_sortBy01.scala)
+
+双 Value 类型
+
+intersection：对源 RDD 和参数 RDD 求交集后返回一个新的 RDD
+
+```scala
+val dataRDD1 = sparkContext.makeRDD(List(1,2,3,4))
+val dataRDD2 = sparkContext.makeRDD(List(3,4,5,6))
+val dataRDD = dataRDD1.intersection(dataRDD2)
+```
+
+union：对源 RDD 和参数 RDD 求并集后返回一个新的 RDD
+
+```scala
+val dataRDD1 = sparkContext.makeRDD(List(1,2,3,4))
+val dataRDD2 = sparkContext.makeRDD(List(3,4,5,6))
+val dataRDD = dataRDD1.union(dataRDD2)
+```
+
+subtract：以一个 RDD 元素为主，去除两个 RDD 中重复元素，将其他元素保留下来。求差集
+
+```scala
+val dataRDD1 = sparkContext.makeRDD(List(1,2,3,4))
+val dataRDD2 = sparkContext.makeRDD(List(3,4,5,6))
+val dataRDD = dataRDD1.subtract(dataRDD2)
+```
+
+zip：将两个 RDD 中的元素，以键值对的形式进行合并。其中，键值对中的 Key 为第 1 个 RDD中的元素，Value 为第 2 个 RDD 中的相同位置的元素
+
+```scala
+val dataRDD1 = sparkContext.makeRDD(List(1,2,3,4))
+val dataRDD2 = sparkContext.makeRDD(List(3,4,5,6))
+val dataRDD = dataRDD1.zip(dataRDD2)
+```
+
+上面四个算子的案例源码：
+
+[RDD_transformation_twoValue.scala](RDD_transformation_twoValue.scala)
+
+partitionBy：将数据按照指定 Partitioner 重新进行分区。Spark 默认的分区器HashPartitioner
+
+案例：
+
+[RDD_transformation_partitionBy.scala](RDD_transformation_partitionBy.scala)
+
+reduceByKey：可以将数据按照相同的 Key 对 Value 进行聚合
+
+案例：
+
+[RDD_transformation_reduceByKey.scala](RDD_transformation_reduceByKey.scala)
+
+groupByKey：将数据源的数据根据 key 对 value 进行分组
+
+案例：
+
+[RDD_transformation_groupBykey.scala](RDD_transformation_groupBykey.scala)
+
+```jsx
+reduceByKey 和 groupByKey 的区别：
+从 shuffle 的角度：reduceByKey 和 groupByKey 都存在 shuffle 的操作，但是 reduceByKey
+可以在 shuffle 前对分区内相同 key 的数据进行预聚合（combine）功能，这样会减少落盘的
+数据量，而 groupByKey 只是进行分组，不存在数据量减少的问题，reduceByKey 性能比较高。
+
+从功能的角度：reduceByKey 其实包含分组和聚合的功能。GroupByKey 只能分组，不能聚合，
+所以在分组聚合的场合下，推荐使用 reduceByKey，如果仅仅是分组而不需要聚合。那么还是只能使用 groupByKey
+```
+
+aggregateByKey：将数据源的数据根据 key 对 value 进行分组
+
+案例：
+
+[RDD_transformation_aggregateByKey.scala](RDD_transformation_aggregateByKey.scala)
+
+[RDD_transformation_aggregateByKey01.scala](RDD_transformation_aggregateByKey01.scala)
+
+foldByKey：当分区内计算规则和分区间计算规则相同时，aggregateByKey 就可以简化为 foldByKey
+
+案例：
+
+[RDD_transformation_foldByKey.scala](RDD_transformation_foldByKey.scala)
+
+combineByKey：最通用的对 key-value 型 rdd 进行聚集操作的聚集函数（aggregation function），类似于aggregate()，combineByKey()允许用户返回值的类型与输入不一致
+
+案例：
+
+[RDD_transformation_combineByKey.scala](RDD_transformation_combineByKey.scala)
+
+join：在类型为(K,V)和(K,W)的 RDD 上调用，返回一个相同 key 对应的所有元素连接在一起的(K,(V,W))的 RDD
+
+案例：
+
+[RDD_transformation_join.scala](RDD_transformation_join.scala)
+
+leftOuterJoin：类似于 SQL 语句的左外连接
+
+案例：
+
+[RDD_transformation_leftOuterJoin.scala](RDD_transformation_leftOuterJoin.scala)
+
+cogroup：在类型为(K,V)和(K,W)的 RDD 上调用，返回一个(K,(Iterable<V>,Iterable<W>))类型的RDD
+
+案例：
+
+[RDD_transformation_cogroup.scala](RDD_transformation_cogroup.scala)
+
+---
+
+## RDD行动算子
+
+所谓的行动算子，其实就是触发作业(Job)执行的方法，底层代码调用的是环境对象的runJob方法
+
+reduce：聚集 RDD 中的所有元素，先聚合分区内数据，再聚合分区间数据
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+val reduceResult = rdd.reduce(_+_)//返回的是值，不是rdd
+```
+
+collect：在驱动程序中，以数组 Array 的形式返回数据集的所有元素
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+rdd.collect// 收集数据到 Driver,返回的是数组
+```
+
+count：返回 RDD 中元素的个数
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+val countResult = rdd.count()
+```
+
+first：返回 RDD 中的第一个元素
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+val firstResult = rdd.first()
+```
+
+take：返回一个由 RDD 的前 n 个元素组成的数组
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+val takeResult = rdd.take(2)
+```
+
+takeOrdered：返回该 RDD 排序后的前 n 个元素组成的数组
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+val result = rdd.takeOrdered(2)
+```
+
+aggregate：分区的数据通过初始值和分区内的数据进行聚合，然后再和初始值进行分区间的数据聚合
+
+```scala
+val rdd = sc.makeRDD(List(1, 2, 3, 4), 8)
+val result = rdd.aggregate(0)(_ + _, _ + _)
+val result1 = rdd.aggregate(10)(_ + _, _ + _)
+```
+
+fold：折叠操作，aggregate 的简化版操作
+
+```scala
+val rdd = sc.makeRDD(List(1, 2, 3, 4))
+val foldResult = rdd.fold(0)(_+_)
+```
+
+countByKey：统计每种 key 的个数
+
+```scala
+val rdd = sc.makeRDD(List(("a", 1), ("a", 1), ("a", 1), ("b", 2), ("c", 3), ("c", 3)))
+val result = rdd.countByKey()
+```
+
+countByValue：统计每种元素的个数
+
+```scala
+val rdd = sc.makeRDD(List(1，2，3，4，4))
+val result = rdd.countByValue()
+```
+
+save相关算子：统计每种元素的个数
+
+```scala
+// 保存成 Text 文件
+rdd.saveAsTextFile("output")
+// 序列化成对象保存到文件
+rdd.saveAsObjectFile("output1")
+// 保存成 Sequencefile 文件
+rdd.map((_,1)).saveAsSequenceFile("output2")//数据的格式必须为k-v类型
+```
+
+foreach：分布式遍历 RDD 中的每一个元素，调用指定函数
+
+```scala
+val rdd = sc.makeRDD(List(1,2,3,4))
+// 收集后打印，其实是Driver端内存集合的循环遍历方法
+rdd.map(num => num).collect().foreach(println)
+// 分布式打印，在excuter端打印,其实是Executor端内存数据打印
+rdd.foreach(println)
+区别：
+收集后打印，打印出的数据是是有顺序的；分布式打印，打印出的数据是无序的；
+因为采集会根据分区的顺序采集回来再打印
+
+```
+
+小结：
+
+```bash
+算子：Operator(操作)
+RDD的方法和Scala集合对象的方法不一样
+集合对象的方法都是在同一个节点的内存中完成的。
+RDD的方法可以将计算逻辑发送到Executor端（分布式节点）执行
+为了区分不同的处理效果，所以将RDD的方法称之为算子。
+RDD的方法外部的操作都是在Driver端执行的，而方法内部的逻辑代码是在Executor端执行的
+```
+
+[Spark07_RDD_Operator_Action.scala](Spark07_RDD_Operator_Action.scala)

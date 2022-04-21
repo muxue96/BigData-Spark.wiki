@@ -1,4 +1,4 @@
-```
+```jsx
 <dependencies>
    	<dependency>
    		<groupId>org.apache.spark</groupId>

@@ -1,4 +1,4 @@
-## 方法一：
+## 方法一
 
 ```scala
 package 备赛
@@ -17,7 +17,7 @@ object jdbc1 {
 }
 ```
 
-## 方法二：
+## 方法二
 
 ```scala
 package 备赛

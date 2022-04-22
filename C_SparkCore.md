@@ -132,9 +132,9 @@ sc.makeRDD(array,partionnum)
 
 案例：
 
-[RDD_partition01.scala](RDD_partition01.scala)
+[RDD_partition01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_partition01.scala)
 
-[RDD_partition02.scala](RDD_partition02.scala)
+[RDD_partition02.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_partition02.scala)
 
 转换操作得到新的RDD时直接调用repartion(partionNum)即可强制指定分区数量
 
@@ -156,7 +156,7 @@ rdd.partitions.size
 
 案例：
 
-[RDD_partition.scala](RDD_partition.scala)
+[RDD_partition.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_partition.scala)
 # SparkCore-RDD算子
 
 ---
@@ -177,7 +177,7 @@ map：将每个元素传递到函数func中并将结果返回为一个新的数�
 
 案例：
 
-[RDD_transformation_map.scala](RDD_transformation_map.scala)
+[RDD_transformation_map.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_map.scala)
 
 练习：从服务器日志数据 apache.log 中获取用户请求 URL 资源路径
 
@@ -187,87 +187,87 @@ map：将每个元素传递到函数func中并将结果返回为一个新的数�
 
 源码 ：
 
-[RDD_transformation_map01.scala](RDD_transformation_map01.scala)
+[RDD_transformation_map01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_map01.scala)
 
 mapPartitions：将待处理的数据以分区为单位发送到计算节点进行处理，这里的处理是指可以进行任意的处理，哪怕是过滤数据，在处理时同时可以获取当前分区索引
 
 案例：
 
-[RDD_transformation_mapPartitions.scala](RDD_transformation_mapPartitions.scala)
+[RDD_transformation_mapPartitions.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_mapPartitions.scala)
 
 练习：获取每个数据分区的最大值
 
 源码：
 
-[RDD_transformation_mapPartitions01.scala](RDD_transformation_mapPartitions01.scala)
+[RDD_transformation_mapPartitions01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_mapPartitions01.scala)
 
 mapPartitionsWithIndex：将待处理的数据以分区为单位发送到计算节点进行处理，这里的处理是指可以进行任意的处理，哪怕是过滤数据，在处理时同时可以获取当前分区索引
 
 案例：
 
-[RDD_transformation_mapPartitionsWithIndex.scala](RDD_transformation_mapPartitionsWithIndex.scala)
+[RDD_transformation_mapPartitionsWithIndex.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_mapPartitionsWithIndex.scala)
 
 练习：获取第二个数据分区的数据
 
 源码：
 
-[RDD_transformation_mapPartitionsWithIndex01.scala](RDD_transformation_mapPartitionsWithIndex01.scala)
+[RDD_transformation_mapPartitionsWithIndex01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_mapPartitionsWithIndex01.scala)
 
 flatMap：与map相似，但每个输入元素都可以映射到0或多个输出结果
 
 案例：
 
-[RDD_transformation_flatMap.scala](RDD_transformation_flatMap.scala)
+[RDD_transformation_flatMap.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_flatMap.scala)
 
-[RDD_transformation_flatMap01.scala](RDD_transformation_flatMap01.scala)
+[RDD_transformation_flatMap01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_flatMap01.scala)
 
 练习：将 List(List(1,2),3,List(4,5))进行扁平化操作
 
 源码：
 
-[RDD_transformation_flatMap02.scala](RDD_transformation_flatMap02.scala)
+[RDD_transformation_flatMap02.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_flatMap02.scala)
 
 glom：将同一个分区的数据直接转换为相同类型的内存数组进行处理，分区不变
 
 案例：
 
-[RDD_transformation_glom.scala](RDD_transformation_glom.scala)
+[RDD_transformation_glom.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_glom.scala)
 
 练习：计算所有分区最大值求和（分区内取最大值，分区间最大值求和）
 
 源码：
 
-[RDD_transformation_glom01.scala](RDD_transformation_glom01.scala)
+[RDD_transformation_glom01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_glom01.scala)
 
 groupBy：将数据根据指定的规则进行分组, 分区默认不变，但是数据会被打乱重新组合，我们将这样的操作称之为 shuffle。极限情况下，数据可能被分在同一个分区中（一个组的数据在一个分区中，但是并不是说一个分区中只有一个组）
 
 案例：
 
-[RDD_transformation_groupBy.scala](RDD_transformation_groupBy.scala)
+[RDD_transformation_groupBy.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_groupBy.scala)
 
 练习：将 List("Hello", "hive", "hbase", "Hadoop")根据单词首写字母进行分组
 
 源码：
 
-[RDD_transformation_groupBy01.scala](RDD_transformation_groupBy01.scala)
+[RDD_transformation_groupBy01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_groupBy01.scala)
 
 练习：从服务器日志数据 apache.log 中获取每个时间段访问量
 
 源码：
 
-[RDD_transformation_groupBy02.scala](RDD_transformation_groupBy02.scala)
+[RDD_transformation_groupBy02.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_groupBy02.scala)
 
 filter：将数据根据指定的规则进行筛选过滤，符合规则的数据保留，不符合规则的数据丢弃。当数据进行筛选过滤后，分区不变，但是分区内的数据可能不均衡，生产环境下，可能会出现数据倾斜
 
 案例：
 
-[RDD_transformation_filter.scala](RDD_transformation_filter.scala)
+[RDD_transformation_filter.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_filter.scala)
 
 练习：从服务器日志数据 apache.log 中获取 2015 年 5 月 17 日的请求路径
 
 源码：
 
-[RDD_transformation_filter01.scala](RDD_transformation_filter01.scala)
+[RDD_transformation_filter01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_filter01.scala)
 
 sample：根据指定的规则从数据集中抽取数据
 
@@ -294,17 +294,17 @@ distinct：将数据集中重复的数据去重
 
 案例：
 
-[RDD_transformation_distinct.scala](RDD_transformation_distinct.scala)
+[RDD_transformation_distinct.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_distinct.scala)
 
 coalesce：根据数据量缩减分区，用于大数据集过滤后，提高小数据集的执行效率。当 spark 程序中，存在过多的小任务的时候，可以通过 coalesce 方法，收缩合并分区，减少分区的个数，减小任务调度成本
 
 案例1：
 
-[RDD_transformation_coalesce.scala](RDD_transformation_coalesce.scala)
+[RDD_transformation_coalesce.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_coalesce.scala)
 
 案例2：
 
-[RDD_transformation_coalesce01.scala](RDD_transformation_coalesce01.scala)
+[RDD_transformation_coalesce01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_coalesce01.scala)
 
 repartition：该操作内部其实执行的是 coalesce 操作，参数 shuffle 的默认值为 true。无论是将分区数多的，RDD 转换为分区数少的 RDD，还是将分区数少的 RDD 转换为分区数多的 RDD，repartition操作都可以完成，因为无论如何都会经 shuffle 过程
 
@@ -325,11 +325,11 @@ val dataRDD1 = dataRDD.sortBy(x =>(x.length,x))(Ordering.Tuple2(Ordering.Int.rev
 
 案例1：
 
-[RDD_transformation_sortBy.scala](RDD_transformation_sortBy.scala)
+[RDD_transformation_sortBy.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_sortBy.scala)
 
 案例2：
 
-[RDD_transformation_sortBy01.scala](RDD_transformation_sortBy01.scala)
+[RDD_transformation_sortBy01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_sortBy01.scala)
 
 双 Value 类型
 
@@ -367,25 +367,25 @@ val dataRDD = dataRDD1.zip(dataRDD2)
 
 上面四个算子的案例源码：
 
-[RDD_transformation_twoValue.scala](RDD_transformation_twoValue.scala)
+[RDD_transformation_twoValue.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_twoValue.scala)
 
 partitionBy：将数据按照指定 Partitioner 重新进行分区。Spark 默认的分区器HashPartitioner
 
 案例：
 
-[RDD_transformation_partitionBy.scala](RDD_transformation_partitionBy.scala)
+[RDD_transformation_partitionBy.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_partitionBy.scala)
 
 reduceByKey：可以将数据按照相同的 Key 对 Value 进行聚合
 
 案例：
 
-[RDD_transformation_reduceByKey.scala](RDD_transformation_reduceByKey.scala)
+[RDD_transformation_reduceByKey.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_reduceByKey.scala)
 
 groupByKey：将数据源的数据根据 key 对 value 进行分组
 
 案例：
 
-[RDD_transformation_groupBykey.scala](RDD_transformation_groupBykey.scala)
+[RDD_transformation_groupBykey.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_groupBykey.scala)
 
 ```jsx
 reduceByKey 和 groupByKey 的区别：
@@ -401,39 +401,39 @@ aggregateByKey：将数据源的数据根据 key 对 value 进行分组
 
 案例：
 
-[RDD_transformation_aggregateByKey.scala](RDD_transformation_aggregateByKey.scala)
+[RDD_transformation_aggregateByKey.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_aggregateByKey.scala)
 
-[RDD_transformation_aggregateByKey01.scala](RDD_transformation_aggregateByKey01.scala)
+[RDD_transformation_aggregateByKey01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_aggregateByKey01.scala)
 
 foldByKey：当分区内计算规则和分区间计算规则相同时，aggregateByKey 就可以简化为 foldByKey
 
 案例：
 
-[RDD_transformation_foldByKey.scala](RDD_transformation_foldByKey.scala)
+[RDD_transformation_foldByKey.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_foldByKey.scala)
 
 combineByKey：最通用的对 key-value 型 rdd 进行聚集操作的聚集函数（aggregation function），类似于aggregate()，combineByKey()允许用户返回值的类型与输入不一致
 
 案例：
 
-[RDD_transformation_combineByKey.scala](RDD_transformation_combineByKey.scala)
+[RDD_transformation_combineByKey.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_combineByKey.scala)
 
 join：在类型为(K,V)和(K,W)的 RDD 上调用，返回一个相同 key 对应的所有元素连接在一起的(K,(V,W))的 RDD
 
 案例：
 
-[RDD_transformation_join.scala](RDD_transformation_join.scala)
+[RDD_transformation_join.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_join.scala)
 
 leftOuterJoin：类似于 SQL 语句的左外连接
 
 案例：
 
-[RDD_transformation_leftOuterJoin.scala](RDD_transformation_leftOuterJoin.scala)
+[RDD_transformation_leftOuterJoin.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_leftOuterJoin.scala)
 
 cogroup：在类型为(K,V)和(K,W)的 RDD 上调用，返回一个(K,(Iterable<V>,Iterable<W>))类型的RDD
 
 案例：
 
-[RDD_transformation_cogroup.scala](RDD_transformation_cogroup.scala)
+[RDD_transformation_cogroup.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_cogroup.scala)
 
 ---
 
@@ -548,7 +548,7 @@ RDD的方法可以将计算逻辑发送到Executor端（分布式节点）执行
 RDD的方法外部的操作都是在Driver端执行的，而方法内部的逻辑代码是在Executor端执行的
 ```
 
-[Spark07_RDD_Operator_Action.scala](Spark07_RDD_Operator_Action.scala)
+[Spark07_RDD_Operator_Action.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/Spark07_RDD_Operator_Action.scala)
 # RDD序列化
 
 1）闭包检查
@@ -567,7 +567,7 @@ RDD的方法外部的操作都是在Driver端执行的，而方法内部的逻�
 从计算的角度, 算子以外的代码都是在 Driver 端执行, 算子里面的代码都是在 Executor端执行
 ```
 
-[RDD_transformation_serial.scala](RDD_transformation_serial.scala)
+[RDD_transformation_serial.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_transformation_serial.scala)
 
 3）Kryo 序列化框架
 

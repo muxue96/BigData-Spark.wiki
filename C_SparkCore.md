@@ -95,7 +95,9 @@ sc.wholeTextFiles("hdfs://主机名:9000/文件路径")
 sc.wholeTextFiles("文件夹路径")
 ```
 [RDD_create01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create01.scala)
+
 [RDD_create02.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create02.scala)
+
 [RDD_create03.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create03.scala)
 
 ## RDD分区

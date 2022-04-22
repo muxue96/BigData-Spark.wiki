@@ -94,29 +94,10 @@ sc.textFile("文件夹路径")
 sc.wholeTextFiles("hdfs://主机名:9000/文件路径")
 sc.wholeTextFiles("文件夹路径")
 ```
+[RDD_create01.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create01.scala)
+[RDD_create02.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create02.scala)
+[RDD_create03.scala](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create03.scala)
 
-```scala
-案例1：
-//从内存中创建RDD，将内存中集合的数据作为处理的数据源
-val seq = Seq[Int](1,2,3,4)
-val rdd = sc.parallelize(seq)//parallelize:并行
-val rdd2 = sc.makeRDD(seq)
-注意：makeRDD方法在底层实现时其实就是调用了rdd对象的parallelize方法，效果和parallelize一样
-
-案例2：
-//从文件中创建RDD，将文件中的数据作为处理的数据源
-//textFile：以行为单位读取数据
-val rdd = sc.textFile("文件路径")
-//wholeTextFiles：以文件为单位读取数据，读取的结果表示为元组，第一个元素表示文件路径，第二个元素表示文件内容
-val rdd = sc.wholeTextFiles("文件路径")
-
-path路径默认以当前环境的路径为基准，可以写绝对路径，也可以写相对路径
-pathye可以是本地文件系统路径：（file:///文件路径）
-path可以是分布式存储系统路径：HDFS（hdfs://主机名:9000/文件路径）
-path可以是文件的具体路径，也可以是目录名称，如果是目录名称会读取该目录下的所有文件
-path还可以使用通配符，例如：使用1*.txt可以匹配1.txt和11.txt
-```
-[链接](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create01.scala)
 ## RDD分区
 
 分区原则

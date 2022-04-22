@@ -116,7 +116,7 @@ path可以是分布式存储系统路径：HDFS（hdfs://主机名:9000/文件�
 path可以是文件的具体路径，也可以是目录名称，如果是目录名称会读取该目录下的所有文件
 path还可以使用通配符，例如：使用1*.txt可以匹配1.txt和11.txt
 ```
-
+[链接](https://github.com/muxue96/BigData-Spark/blob/a97c05395bab284986474e4b0205758b3d698f59/%E4%BB%A3%E7%A0%81/RDD_create01.scala)
 ## RDD分区
 
 分区原则

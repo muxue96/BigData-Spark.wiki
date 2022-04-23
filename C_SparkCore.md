@@ -42,19 +42,19 @@ Spark 框架在执行时，先申请资源，然后将应用程序的数据处�
 
 1.启动 Yarn 集群环境
 
-![0fc3e837b4996c30757ebb2d12ee119f.png](0fc3e837b4996c30757ebb2d12ee119f.png)
+![0fc3e837b4996c30757ebb2d12ee119f](https://user-images.githubusercontent.com/90905777/164878120-f1f63e16-14a1-4b20-9f19-a3f86c00ad9a.png)
 
 2.Spark 通过申请资源创建调度节点和计算节点
 
-![558edece5f0c40c4332b591177d09acb.png](558edece5f0c40c4332b591177d09acb.png)
+![558edece5f0c40c4332b591177d09acb](https://user-images.githubusercontent.com/90905777/164878133-171667a9-3804-4cd9-ace4-87591f62301c.png)
 
 3.Spark 框架根据需求将计算逻辑根据分区划分成不同的任务
 
-![602446513521e63a044fcba645009acc.png](602446513521e63a044fcba645009acc.png)
+![602446513521e63a044fcba645009acc](https://user-images.githubusercontent.com/90905777/164878159-ccb70fe1-f334-4396-b559-087215bdd35e.png)
 
 4.调度节点将任务根据计算节点状态发送到对应的计算节点进行计算
 
-![60aa51f25cd2f3d2de556e7436bb6c5c.png](60aa51f25cd2f3d2de556e7436bb6c5c.png)
+![60aa51f25cd2f3d2de556e7436bb6c5c](https://user-images.githubusercontent.com/90905777/164878167-a8d77a00-e60f-4e9c-8a16-5a29aa2ba667.png)
 
 从以上流程可以看出 RDD 在整个流程中主要用于将逻辑进行封装，并生成 Task 发送给Executor 节点执行计算，接下来我们就一起看看 Spark 框架中 RDD 是具体是如何进行数据处理的
 # SparkCore-RDD基础编程
@@ -617,7 +617,7 @@ DAG（Directed Acyclic Graph）有向无环图是由点和线组成的拓扑图�
 例如，DAG 记录了 RDD 的转换过程和任务的阶段。
 ```
 
-![Untitled](Untitled.png)
+![Untitled](https://user-images.githubusercontent.com/90905777/164878210-0dd9c28c-e5e3-4df9-84f2-2b0d248b1abe.png)
 
 6）RDD 任务划分
 
